@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Bean &amp; Brew</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <!-- Umami tracking: set your URL and Website ID in config.js -->
+  <script src="config.js"></script>
+  <script src="umami-loader.js"></script>
+</head>
+<body>
+  <div id="setup-banner" hidden>Umami isn't connected yet. Edit <code>config.js</code> with your Umami URL and Website ID, then refresh.</div>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="index.html">☕ Bean <span>&amp;</span> Brew</a>
+      <nav><a href="index.html" class="active">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a><span class="cart">Cart: <b id="cart-count">0</b></span></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Fresh coffee, roasted every morning.</h1>
+        <p>Small-batch beans, friendly baristas and a quiet corner to study. Order ahead and skip the line.</p>
+        <div class="actions">
+          <a class="btn" href="menu.html" data-umami-event="cta-order-now">Order now</a>
+          <a class="btn ghost" href="about.html" data-umami-event="cta-learn-more">Our story</a>
+        </div>
+      </div>
+      <div class="hero-art">☕</div>
+    </div>
+    <section>
+      <h2>Customer favorites</h2>
+      <p class="lead">The three drinks people order most.</p>
+      <div class="grid">
+      <div class="card">
+        <div class="emoji">☕</div>
+        <h3>Cafe Latte</h3>
+        <p>Espresso with steamed milk and a thin layer of foam.</p>
+        <div class="row">
+          <span class="price">₱140</span>
+          <button class="btn small" data-add-to-cart data-umami-event="add-to-cart" data-umami-event-item="cafe-latte" data-umami-event-price="140">Add to cart</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="emoji">🧋</div>
+        <h3>Iced Caramel Macchiato</h3>
+        <p>Vanilla, milk, espresso and caramel drizzle over ice.</p>
+        <div class="row">
+          <span class="price">₱165</span>
+          <button class="btn small" data-add-to-cart data-umami-event="add-to-cart" data-umami-event-item="iced-caramel-macchiato" data-umami-event-price="165">Add to cart</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="emoji">🍵</div>
+        <h3>Matcha Latte</h3>
+        <p>Stone-ground matcha whisked with oat milk.</p>
+        <div class="row">
+          <span class="price">₱155</span>
+          <button class="btn small" data-add-to-cart data-umami-event="add-to-cart" data-umami-event-item="matcha-latte" data-umami-event-price="155">Add to cart</button>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section>
+      <h2>Get 10% off your first order</h2>
+      <p class="lead">Join the newsletter for weekly specials.</p>
+      <form id="newsletter">
+        <input type="email" name="email" placeholder="you@example.com" required>
+        <button class="btn" type="submit">Subscribe</button>
+        <div class="notice" id="newsletter-ok" hidden>Thanks! You're on the list. (Demo only, nothing is sent.)</div>
+      </form>
+    </section>
+    <script>
+      document.getElementById("newsletter").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (window.umami) window.umami.track("newsletter-signup");
+        document.getElementById("newsletter-ok").hidden = false;
+        this.reset();
+      });
+    </script>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Bean &amp; Brew is a fictional coffee shop, made to demo Umami web analytics.</span>
+      <span><a href="#" data-umami-event="social-click" data-umami-event-network="facebook">Facebook</a> · <a href="#" data-umami-event="social-click" data-umami-event-network="instagram">Instagram</a></span>
+    </div>
+  </footer>
+  <script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Bean &amp; Brew</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <!-- Umami tracking: set your URL and Website ID in config.js -->
+  <script src="config.js"></script>
+  <script src="umami-loader.js"></script>
+</head>
+<body>
+  <div id="setup-banner" hidden>Umami isn't connected yet. Edit <code>config.js</code> with your Umami URL and Website ID, then refresh.</div>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="index.html">☕ Bean <span>&amp;</span> Brew</a>
+      <nav><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a><a href="contact.html" class="active">Contact</a><span class="cart">Cart: <b id="cart-count">0</b></span></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section>
+      <h2>Contact us</h2>
+      <p class="lead">Questions, catering or feedback? Send us a message.</p>
+      <form id="contact">
+        <div><label for="name">Name</label><input id="name" name="name" required></div>
+        <div><label for="email">Email</label><input id="email" type="email" name="email" required></div>
+        <div><label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="general">General question</option>
+            <option value="catering">Catering</option>
+            <option value="feedback">Feedback</option>
+          </select>
+        </div>
+        <div><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+        <button class="btn" type="submit">Send message</button>
+        <div class="notice" id="contact-ok" hidden>Thanks! We'll get back to you soon. (Demo only, nothing is sent.)</div>
+      </form>
+    </section>
+    <script>
+      document.getElementById("contact").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var topic = document.getElementById("topic").value;
+        if (window.umami) window.umami.track("contact-form-submit", { topic: topic });
+        document.getElementById("contact-ok").hidden = false;
+        this.reset();
+      });
+    </script>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Bean &amp; Brew is a fictional coffee shop, made to demo Umami web analytics.</span>
+      <span><a href="#" data-umami-event="social-click" data-umami-event-network="facebook">Facebook</a> · <a href="#" data-umami-event="social-click" data-umami-event-network="instagram">Instagram</a></span>
+    </div>
+  </footer>
+  <script src="cart.js"></script>
+</body>
+</html>
